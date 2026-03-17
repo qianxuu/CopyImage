@@ -19,7 +19,15 @@ android {
     release {
       isMinifyEnabled = true
       isShrinkResources = true
-      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+    }
+  }
+  splits {
+    abi {
+      isEnable = true
+      reset()
+      include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+      isUniversalApk = false
     }
   }
   compileOptions {
@@ -28,6 +36,10 @@ android {
   }
   buildFeatures { compose = true }
   compileSdkMinor = 1
+}
+
+base {
+  archivesName = "CopyImage-v${android.defaultConfig.versionName}"
 }
 
 kotlin {
