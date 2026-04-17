@@ -24,6 +24,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "CopyImageToClipboard"
+rootProject.name = "CopyImage"
 
 include(":app")
