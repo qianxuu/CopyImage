@@ -7,7 +7,7 @@ import android.widget.Toast.LENGTH_SHORT
 /** Toast 消息工具类 */
 object ToastUtil {
   /**
-   * 显示短时间的 Toast 消息
+   * 显示短时间 Toast 提示
    *
    * @param context 上下文对象
    * @param message 字符串资源 ID

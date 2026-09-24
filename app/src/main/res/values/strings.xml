@@ -3,9 +3,8 @@
     <string name="app_name">Copy Image</string>
     <string name="share_name">Copy Image</string>
     <string name="tile_name">Copy Latest Image</string>
-
+    <string name="tile_pick_name">Select Image to Copy</string>
     <string name="file_provider_authority" translatable="false">com.qianxu.copyimage.fileprovider</string>
-
     <string name="toast_image_read_failed">Failed to read image</string>
     <string name="toast_need_image">Please share an image to this app</string>
     <string name="toast_image_copied_success">Image copied successfully</string>
@@ -15,20 +14,27 @@
     <string name="toast_tile_added_success">Quick Settings tile added</string>
     <string name="toast_tile_add_failed">Failed to add Quick Settings tile</string>
     <string name="toast_tile_already_exists">Quick Settings tile already exists</string>
-    <string name="toast_tile_add_unsupported">Adding a Quick Settings tile requires Android 13 or later</string>
-
+    <string name="toast_tile_add_unsupported">Adding a Quick Settings tile requires Android 13 or
+        later</string>
     <string name="button_grant_read_image_permission">Grant permission to read images</string>
     <string name="button_read_image_permission_granted">Image read permission granted</string>
-    <string name="button_add_quick_settings_tile">Add Quick Settings tile</string>
+    <string name="button_add_quick_settings_tile">Add Quick Settings tile (Latest Image)</string>
+    <string name="button_add_pick_tile">Add Quick Settings tile (Select Image)</string>
     <string name="button_test_read_image">Test image access</string>
     <string name="button_confirm">Copy</string>
     <string name="button_cancel">Cancel</string>
-
     <string name="tile_copied">Copied</string>
     <string name="tile_failed">Failed</string>
-
     <string name="main_usage_title">How to use:</string>
-    <string name="main_usage_item1">Share an image and select this app to copy it to the clipboard.</string>
-    <string name="main_usage_item2">Take a screenshot or save an image to your album, then tap the Quick Settings tile to copy it to the clipboard. Note: This method requires permission to read all images. Use the button above to grant and test this permission quickly.</string>
-    <string name="main_permission_hint">On some devices (e.g., Xiaomi), the permission to write to the clipboard needs to be set to "Always allow".</string>
+    <string name="main_usage_item1">Share an image and select this app to copy it to
+        the clipboard.</string>
+    <string name="main_usage_item2">Take a screenshot or save an image to your album,
+        then tap the "Copy Latest Image" tile to copy it to the clipboard.
+        Note: This method requires permission to read all images. Use the
+        button above to grant and test this permission quickly.</string>
+    <string name="main_usage_item3">Tap the "Select Image to Copy" tile to pick any
+        image from your gallery and copy it directly to the clipboard (no
+        storage permission required on Android 13+).</string>
+    <string name="main_permission_hint">On some devices (e.g., Xiaomi), the permission to
+        write to the clipboard needs to be set to "Always allow".</string>
 </resources>
