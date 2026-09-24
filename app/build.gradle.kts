@@ -3,17 +3,20 @@ import java.util.Properties
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
+  alias(libs.plugins.ktfmt)
 }
 
+ktfmt { googleStyle() }
+
 val keystorePropertiesFile = rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-  if (keystorePropertiesFile.exists()) {
-    keystorePropertiesFile.inputStream().use { load(it) }
+val keystoreProperties =
+  Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+      keystorePropertiesFile.inputStream().use { load(it) }
+    }
   }
-}
-val releaseKeystore = keystoreProperties.getProperty("storeFile")
-  ?.let { rootProject.file(it) }
-  ?.takeIf { it.exists() }
+val releaseKeystore =
+  keystoreProperties.getProperty("storeFile")?.let { rootProject.file(it) }?.takeIf { it.exists() }
 
 android {
   namespace = "com.qianxu.copyimage"
@@ -23,8 +26,8 @@ android {
     applicationId = "com.qianxu.copyimage"
     minSdk = 30
     targetSdk = 37
-    versionCode = 7
-    versionName = "2.1.2"
+    versionCode = 8
+    versionName = "2.2.0"
   }
 
   signingConfigs {
@@ -63,13 +66,9 @@ android {
   buildFeatures { compose = true }
 }
 
-base {
-  archivesName = "CopyImage-v${android.defaultConfig.versionName}"
-}
+base { archivesName = "CopyImage-v${android.defaultConfig.versionName}" }
 
-kotlin {
-  jvmToolchain(17)
-}
+kotlin { jvmToolchain(17) }
 
 dependencies {
   implementation(libs.androidx.lifecycle.runtime.ktx)

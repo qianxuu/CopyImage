@@ -4,7 +4,10 @@ agp = "9.4.1"
 coil = "2.7.0"
 composeBom = "2026.09.00"
 kotlin = "2.4.20"
+ktfmt = "0.27.0"
 lifecycleRuntimeKtx = "2.11.0"
+spotless = "8.10.2"
+versionCatalogUpdate = "1.1.1"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -18,3 +21,6 @@ coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+version-catalog-update = { id = "nl.littlerobots.version-catalog-update", version.ref = "versionCatalogUpdate" }
