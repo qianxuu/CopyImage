@@ -1,18 +1,41 @@
+import java.util.Properties
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
 }
 
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+  if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { load(it) }
+  }
+}
+val releaseKeystore = keystoreProperties.getProperty("storeFile")
+  ?.let { rootProject.file(it) }
+  ?.takeIf { it.exists() }
+
 android {
   namespace = "com.qianxu.copyimage"
-  compileSdk = 36
+  compileSdk = 37
 
   defaultConfig {
     applicationId = "com.qianxu.copyimage"
     minSdk = 30
-    targetSdk = 36
-    versionCode = 6
-    versionName = "2.1.1"
+    targetSdk = 37
+    versionCode = 7
+    versionName = "2.1.2"
+  }
+
+  signingConfigs {
+    releaseKeystore?.let { keystore ->
+      create("release") {
+        storeFile = keystore
+        storePassword = keystoreProperties.getProperty("storePassword")
+        keyAlias = keystoreProperties.getProperty("keyAlias")
+        keyPassword = keystoreProperties.getProperty("keyPassword")
+      }
+    }
   }
 
   buildTypes {
@@ -20,6 +43,9 @@ android {
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+      if (releaseKeystore != null) {
+        signingConfig = signingConfigs.getByName("release")
+      }
     }
   }
   splits {
@@ -35,7 +61,6 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
   buildFeatures { compose = true }
-  compileSdkMinor = 1
 }
 
 base {
