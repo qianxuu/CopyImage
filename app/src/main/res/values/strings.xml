@@ -15,8 +15,10 @@
     <string name="toast_tile_added_success">Quick Settings tile added</string>
     <string name="toast_tile_add_failed">Failed to add Quick Settings tile</string>
     <string name="toast_tile_already_exists">Quick Settings tile already exists</string>
+    <string name="toast_tile_add_unsupported">Adding a Quick Settings tile requires Android 13 or later</string>
 
     <string name="button_grant_read_image_permission">Grant permission to read images</string>
+    <string name="button_read_image_permission_granted">Image read permission granted</string>
     <string name="button_add_quick_settings_tile">Add Quick Settings tile</string>
     <string name="button_test_read_image">Test image access</string>
     <string name="button_confirm">Copy</string>

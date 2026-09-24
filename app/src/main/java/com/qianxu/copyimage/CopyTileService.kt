@@ -43,8 +43,8 @@ class CopyTileService : TileService() {
       val imageUri = MediaStoreUtil.getLatestImageUri(contentResolver)
       if (imageUri != null) {
         Log.d(TAG, "最新图片: $imageUri")
-        writeImageUriToClipboard(this@CopyTileService, imageUri)
-        updateTileState(true)
+        val copied = writeImageUriToClipboard(this@CopyTileService, imageUri)
+        updateTileState(copied)
       } else {
         updateTileState(false)
       }

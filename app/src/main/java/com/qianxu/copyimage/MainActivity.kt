@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.graphics.drawable.Icon
 import android.net.Uri
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -49,9 +50,17 @@ import com.qianxu.copyimage.ClipboardUtil.writeImageUriToClipboard
 import com.qianxu.copyimage.ToastUtil.showToast
 import com.qianxu.copyimage.ui.theme.MainActivityTheme
 import kotlinx.coroutines.launch
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 class MainActivity : ComponentActivity() {
+  private val tileAddExecutor: ExecutorService by lazy { Executors.newSingleThreadExecutor() }
+
+  override fun onDestroy() {
+    super.onDestroy()
+    tileAddExecutor.shutdown()
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
@@ -59,10 +68,23 @@ class MainActivity : ComponentActivity() {
     setContent {
       val context = LocalContext.current
 
+      val readPermission =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+          Manifest.permission.READ_MEDIA_IMAGES
+        } else {
+          Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+      var hasReadPermission by remember {
+        mutableStateOf(
+          context.checkSelfPermission(readPermission) == PackageManager.PERMISSION_GRANTED
+        )
+      }
+
       // 权限请求处理器，用于请求读取图片的权限
       val requestPermissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted
           ->
+          hasReadPermission = isGranted
           if (isGranted) {
             showToast(context, R.string.toast_permission_granted)
           } else {
@@ -78,12 +100,16 @@ class MainActivity : ComponentActivity() {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
           Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             SettingsButton(
-              text = stringResource(R.string.button_grant_read_image_permission),
+              text =
+                stringResource(
+                  if (hasReadPermission) R.string.button_read_image_permission_granted
+                  else R.string.button_grant_read_image_permission
+                ),
               onClick = {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                  requestPermissionLauncher.launch(Manifest.permission.READ_MEDIA_IMAGES)
+                if (hasReadPermission) {
+                  showToast(context, R.string.toast_permission_granted)
                 } else {
-                  requestPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+                  requestPermissionLauncher.launch(readPermission)
                 }
               },
             )
@@ -169,7 +195,7 @@ class MainActivity : ComponentActivity() {
   }
 
   /**
-   * 添加快速设置图块服务 注意：此功能仅在 Android 13 及以上版本可用
+   * 添加快速设置功能块服务 注意：此功能仅在 Android 13 及以上版本可用
    *
    * @param context 上下文对象
    */
@@ -180,7 +206,7 @@ class MainActivity : ComponentActivity() {
         ComponentName(context, CopyTileService::class.java),
         getString(R.string.tile_name),
         Icon.createWithResource(context, R.drawable.ic_tile),
-        Executors.newSingleThreadExecutor(),
+        tileAddExecutor,
       ) { result ->
         val mainHandler = Handler(Looper.getMainLooper())
         when (result) {
@@ -195,6 +221,8 @@ class MainActivity : ComponentActivity() {
           }
         }
       }
+    } else {
+      showToast(context, R.string.toast_tile_add_unsupported)
     }
   }
 
