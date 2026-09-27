@@ -38,7 +38,7 @@ class ShareReceiverActivity : Activity() {
       } else {
         showToast(this@ShareReceiverActivity, R.string.toast_image_copy_failed)
       }
-      finish()
+      finishAndRemoveTask()
     }
   }
 }

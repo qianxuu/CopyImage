@@ -20,8 +20,8 @@
             </intent-filter>
         </activity>
         <activity android:name=".ShareReceiverActivity"
-            android:exported="true"
-            android:theme="@android:style/Theme.NoDisplay">
+            android:excludeFromRecents="true" android:exported="true"
+            android:taskAffinity="" android:theme="@style/Theme.Transparent">
             <intent-filter android:label="@string/share_name">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
