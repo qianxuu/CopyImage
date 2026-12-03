@@ -9,13 +9,17 @@ import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider.getUriForFile
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** 剪贴板工具类 */
 object ClipboardUtil {
   private const val TAG = "ClipboardUtil"
   private const val COPY_BUFFER_SIZE = 256 * 1024
+  private val cacheMutex = Mutex()
 
   /**
    * 将图片 URI 复制到系统剪贴板
@@ -38,6 +42,17 @@ object ClipboardUtil {
   }
 
   /**
+   * 将图片缓存至应用私有目录，并返回对应的 FileProvider URI
+   *
+   * @param context 上下文对象
+   * @param sourceUri 源图片 URI
+   * @return 缓存后的 FileProvider URI，失败则返回 null
+   */
+  suspend fun cacheImageUri(context: Context, sourceUri: Uri): Uri? = cacheMutex.withLock {
+    cacheImageUriLocked(context, sourceUri)
+  }
+
+  /**
    * 将图片缓存至应用私有目录，并通过 FileProvider URI 复制到系统剪贴板
    *
    * @param context 上下文对象
@@ -45,6 +60,12 @@ object ClipboardUtil {
    * @return 是否成功完成缓存并写入剪贴板
    */
   suspend fun cacheAndCopyImageUri(context: Context, sourceUri: Uri): Boolean =
+    cacheMutex.withLock {
+      val cacheFileUri = cacheImageUriLocked(context, sourceUri) ?: return@withLock false
+      withContext(Dispatchers.Main) { writeImageUriToClipboard(context, cacheFileUri) }
+    }
+
+  private suspend fun cacheImageUriLocked(context: Context, sourceUri: Uri): Uri? =
     withContext(Dispatchers.IO) {
       try {
         val sharedDir = File(context.cacheDir, "shared")
@@ -65,7 +86,7 @@ object ClipboardUtil {
         }
         val renamed = typedImageFile == null || receivedImageFile.renameTo(typedImageFile)
         if (bytesCopied == null || bytesCopied == 0L || !renamed || typedImageFile == null) {
-          false
+          null
         } else {
           val cacheFileUri =
             getUriForFile(
@@ -74,11 +95,13 @@ object ClipboardUtil {
               typedImageFile,
             )
           Log.d(TAG, "缓存文件: $cacheFileUri")
-          withContext(Dispatchers.Main) { writeImageUriToClipboard(context, cacheFileUri) }
+          cacheFileUri
         }
+      } catch (e: CancellationException) {
+        throw e
       } catch (e: Exception) {
-        Log.e(TAG, "缓存并复制图片失败: ${e.message}", e)
-        false
+        Log.e(TAG, "缓存图片失败: ${e.message}", e)
+        null
       }
     }
 
