@@ -36,6 +36,11 @@
         <activity android:name=".PickAndCopyActivity"
             android:excludeFromRecents="true" android:exported="false"
             android:taskAffinity="" android:theme="@style/Theme.Transparent" />
+        <activity android:name=".CopyLatestActivity"
+            android:excludeFromRecents="true" android:exported="false"
+            android:launchMode="singleTop" android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
 
         <service android:name=".CopyTileService"
             android:exported="true" android:icon="@drawable/ic_tile"
